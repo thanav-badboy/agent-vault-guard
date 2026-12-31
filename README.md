@@ -195,7 +195,7 @@ Multiple agents with separate limits, recipient allowlists, SPL tokens such as U
 
 ## License
 
-MIT. Built for the MLH Solana Hackathon, November 2026.
+MIT. Built for hack-mas Hackathon, December 2026.
 
 
 Maintained by Thanav PS ([@thanav-badboy](https://github.com/thanav-badboy)).
