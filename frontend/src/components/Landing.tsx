@@ -68,7 +68,7 @@ export function Landing() {
               What the program refuses.
             </h2>
             <p className="mt-4 text-[15px] leading-relaxed text-muted">
-              On-chain rules run inside the IntentGuard program on every proposal and every approval. The off-chain
+              On-chain rules run inside the Agent Vault Guard program on every proposal and every approval. The off-chain
               check only saves time and fees. It is never the line of defence.
             </p>
           </div>

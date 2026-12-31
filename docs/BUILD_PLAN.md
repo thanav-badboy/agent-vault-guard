@@ -1,6 +1,6 @@
-# BUILD_PLAN.md — IntentGuard Milestone Implementation Plan
+# BUILD_PLAN.md — Agent Vault Guard Milestone Implementation Plan
 
-**Project:** IntentGuard  
+**Project:** Agent Vault Guard  
 **Tagline:** Human control for autonomous money.  
 **Execution Methodology:** Contract-First, Test-Driven, Verifiable Milestones  
 

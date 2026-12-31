@@ -35,7 +35,7 @@ export default function App() {
       <header className="sticky top-0 z-20 border-b border-line/80 bg-ink/85 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-5 sm:px-8">
           <div className="flex min-w-0 items-center gap-3">
-            <a href="/" aria-label="IntentGuard home" className="rounded-md">
+            <a href="/" aria-label="Agent Vault Guard home" className="rounded-md">
               <Wordmark />
             </a>
             {publicKey && (
@@ -67,7 +67,7 @@ export default function App() {
       <div className="relative mx-auto max-w-[1440px] px-5 pb-16 sm:px-8">
         <div className="space-y-2 pt-5 empty:hidden">
           {state.programDeployed === false && (
-            <Banner>The IntentGuard program isn't deployed to Devnet yet, so vaults can't be created.</Banner>
+            <Banner>The Agent Vault Guard program isn't deployed to Devnet yet, so vaults can't be created.</Banner>
           )}
           {state.rpcError && <Banner>Can't reach Solana Devnet right now. Showing the last data received.</Banner>}
           {programMismatch && <Banner>The backend and dashboard are using different program IDs.</Banner>}
@@ -127,7 +127,7 @@ export default function App() {
             </span>
           ) : (
             <span className="flex items-center gap-2">
-              <span className="text-sm font-semibold text-muted">IntentGuard</span>
+              <span className="text-sm font-semibold text-muted">Agent Vault Guard</span>
               <span>Human control for autonomous money.</span>
             </span>
           )}

@@ -1,6 +1,6 @@
-# TEST_PLAN.md — IntentGuard Test Strategy & Matrix
+# TEST_PLAN.md — Agent Vault Guard Test Strategy & Matrix
 
-**System:** IntentGuard  
+**System:** Agent Vault Guard  
 **Tagline:** Human control for autonomous money.  
 **Test Harness:** Anchor TypeScript Tests, Mocha/Chai, Solana Localnet & Devnet  
 
@@ -10,7 +10,7 @@
 
 In Web3 and AI-integrated systems, **client-side validation is purely advisory**. A malicious or malfunctioning AI agent can easily bypass frontend checks or construct raw RPC transactions.
 
-Therefore, IntentGuard's testing strategy is built around:
+Therefore, Agent Vault Guard's testing strategy is built around:
 1. **On-Chain Primacy:** Every security invariant is verified directly against the compiled Rust smart contract.
 2. **Exhaustive Negative Testing:** Over 60% of test cases deliberately simulate adversarial conditions, prompt injections, and unauthorized transactions to ensure the program reverts with precise error codes.
 3. **No Mock Signatures:** Devnet end-to-end validation uses real cryptographic keypairs, real transaction broadcasting, and real block confirmations.
@@ -21,7 +21,7 @@ Therefore, IntentGuard's testing strategy is built around:
 
 ```
 ┌────────────────────────────────────────────────────────┐
-│                   IntentGuard Test Suite               │
+│                Agent Vault Guard Test Suite            │
 ├──────────────────────────┬─────────────────────────────┤
 │ 1. Anchor Program Tests  │ 12 Automated On-Chain Tests │
 │ 2. Backend Agent Tests   │ 4 AI Schema & Hash Tests    │

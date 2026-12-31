@@ -75,7 +75,7 @@ app.post("/api/agent/parse-and-propose", limiter, async (req, res) => {
 
   try {
     const vault = await chain.fetchVault(vaultKey);
-    if (!vault) return offChain(404, "VAULT_NOT_FOUND", "No IntentGuard vault exists at that address on Devnet.");
+    if (!vault) return offChain(404, "VAULT_NOT_FOUND", "No Agent Vault Guard vault exists at that address on Devnet.");
     if (!vault.authorizedAgent.equals(chain.agent.publicKey)) {
       return offChain(403, "AGENT_NOT_AUTHORIZED", "This backend's agent isn't authorized on that vault.");
     }
@@ -162,6 +162,6 @@ app.use((error: unknown, _req: express.Request, res: express.Response, _next: ex
 });
 
 app.listen(port, "127.0.0.1", () => {
-  console.log(`IntentGuard agent on http://127.0.0.1:${port}`);
+  console.log(`Agent Vault Guard agent on http://127.0.0.1:${port}`);
   console.log(`Agent public key: ${chain.agent.publicKey.toBase58()}`);
 });

@@ -1,6 +1,6 @@
-# SECURITY.md — IntentGuard Threat Model & Security Architecture
+# SECURITY.md — Agent Vault Guard Threat Model & Security Architecture
 
-**System:** IntentGuard  
+**System:** Agent Vault Guard  
 **Tagline:** Human control for autonomous money.  
 **Classification:** Public Security Specification  
 **Scope:** Smart Contract (Anchor), Backend Agent, and Client Wallet Integration  
@@ -9,7 +9,7 @@
 
 ## 1. Threat Modeling Overview
 
-IntentGuard operates under a **Zero-Trust AI** design assumption:
+Agent Vault Guard operates under a **Zero-Trust AI** design assumption:
 > **The AI model and the backend server that hosts it must be treated as untrusted actors that could be compromised, manipulated via prompt injection, or suffer hallucination at any moment.**
 
 The architecture is explicitly constructed so that even under total adversarial control of the AI model and the backend server, **vault funds can never be stolen or transferred outside the human owner's pre-approved limits**.

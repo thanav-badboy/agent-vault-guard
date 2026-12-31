@@ -1,5 +1,5 @@
 {
-  "name": "intentguard-backend",
+  "name": "agent-vault-guard-backend",
   "private": true,
   "type": "module",
   "scripts": {

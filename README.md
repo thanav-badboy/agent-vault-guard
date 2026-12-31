@@ -1,4 +1,4 @@
-# IntentGuard
+# Agent Vault Guard
 
 **Human control for autonomous money.**
 AI proposes. The owner decides. Solana enforces.
@@ -8,9 +8,9 @@ AI proposes. The owner decides. Solana enforces.
 [![Gemini](https://img.shields.io/badge/AI-Gemini%20Flash-4285F4)](#tech-stack)
 [![MLH](https://img.shields.io/badge/MLH-Solana%20Hackathon%202026-red)](#)
 
-AI agents can now prepare payments, but giving an agent a wallet key means one prompt injection can drain it. IntentGuard lets an agent **propose** payments from a program-controlled vault, while a Solana program enforces the owner's spending policy and **only the owner's Phantom signature** can release funds.
+AI agents can now prepare payments, but giving an agent a wallet key means one prompt injection can drain it. Agent Vault Guard lets an agent **propose** payments from a program-controlled vault, while a Solana program enforces the owner's spending policy and **only the owner's Phantom signature** can release funds.
 
-![IntentGuard dashboard showing an owner's Devnet vault, its on-chain policy and live activity](docs/screenshots/phantom-owner-vault.png)
+![Agent Vault Guard dashboard showing an owner's Devnet vault, its on-chain policy and live activity](docs/screenshots/phantom-owner-vault.png)
 
 *An owner's vault on Devnet after the real Phantom flow: created and funded through Phantom, one AI-proposed payment approved, and a prompt-injected 5 SOL request blocked by the program. Every row is a real transaction. (Captured watch-only from the live dashboard; the capture cannot sign.)*
 
@@ -72,7 +72,7 @@ sequenceDiagram
     participant UI as Dashboard
     participant API as Agent backend
     participant AI as Gemini Flash
-    participant P as IntentGuard program
+    participant P as Agent Vault Guard program
 
     Owner->>UI: "Pay 0.01 SOL to server host"
     UI->>API: prompt + vault address

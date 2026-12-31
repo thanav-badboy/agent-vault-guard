@@ -1,6 +1,6 @@
-# ARCHITECTURE.md — IntentGuard Technical Architecture
+# ARCHITECTURE.md — Agent Vault Guard Technical Architecture
 
-**System:** IntentGuard  
+**System:** Agent Vault Guard  
 **Tagline:** Human control for autonomous money.  
 **Network:** Solana Devnet  
 **Smart Contract Framework:** Anchor 1.1.2 (Rust)  
@@ -9,7 +9,7 @@
 
 ## 1. System Overview & Component Diagram
 
-IntentGuard is partitioned into three discrete trust domains:
+Agent Vault Guard is partitioned into three discrete trust domains:
 1. **The Client Domain (Untrusted/Owner Realm):** React frontend and Phantom wallet.
 2. **The Autonomous Agent Domain (Semi-Trusted Realm):** Node.js backend executing Gemini Flash inference and signing proposals using a restricted agent keypair.
 3. **The On-Chain Domain (Root of Trust):** Solana Devnet executing the Anchor smart contract.
@@ -28,7 +28,7 @@ graph TD
     end
 
     subgraph Blockchain ["Solana Devnet (Root of Trust)"]
-        Program["IntentGuard Anchor Program"]
+        Program["Agent Vault Guard Anchor Program"]
         VaultPDA[("Vault PDA<br/>• Owner Pubkey<br/>• Agent Pubkey<br/>• Recipient Pubkey<br/>• Max Lamports<br/>• Escrow Balance")]
         ProposalPDA[("PaymentProposal PDA<br/>• Vault Ref<br/>• Amount<br/>• Recipient<br/>• Intent Hash<br/>• Status: Pending")]
         Recipient[("Recipient Account")]
@@ -279,7 +279,7 @@ This 32-byte `intent_hash` is recorded directly inside the `PaymentProposal` PDA
 sequenceDiagram
     autonumber
     actor Owner as Human Owner (Phantom)
-    participant UI as IntentGuard Web App
+    participant UI as Agent Vault Guard Web App
     participant Backend as Node Agent Service
     participant Gemini as Gemini Flash API
     participant Solana as Solana Devnet (Program)
@@ -308,7 +308,7 @@ sequenceDiagram
 sequenceDiagram
     autonumber
     actor Owner as Human / Attacker
-    participant UI as IntentGuard Web App
+    participant UI as Agent Vault Guard Web App
     participant Backend as Node Agent Service
     participant Solana as Solana Devnet (Program)
 

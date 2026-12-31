@@ -66,7 +66,7 @@ export function DocGlyph({ x, y, s = 1, color = C.sys, className, style }: { x: 
   );
 }
 
-/** The vault: a dial with fine ticks, echoing the IntentGuard emblem. */
+/** The vault: a dial with fine ticks, echoing the Agent Vault Guard emblem. */
 export function Vault({ x, y, r = 50, color = C.guard, active = false, label = true }: { x: number; y: number; r?: number; color?: string; active?: boolean; label?: boolean }) {
   const ticks = Array.from({ length: 36 }, (_, i) => {
     const a = (i / 36) * Math.PI * 2;

@@ -1,5 +1,5 @@
 /**
- * The IntentGuard mark: a vault dial split into three arcs (agent, owner, Solana)
+ * The Agent Vault Guard mark: a vault dial split into three arcs (agent, owner, Solana)
  * around a locked core. No single arc closes the circle on its own.
  */
 export function Emblem({ size = 28, spin = false }: { size?: number; spin?: boolean }) {
@@ -27,7 +27,7 @@ export function Wordmark() {
   return (
     <span className="flex items-center gap-2.5">
       <Emblem />
-      <span className="text-[16px] font-semibold tracking-tight">IntentGuard</span>
+      <span className="text-[16px] font-semibold tracking-tight">Agent Vault Guard</span>
     </span>
   );
 }

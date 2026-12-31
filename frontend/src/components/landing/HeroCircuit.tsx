@@ -128,7 +128,7 @@ const WIDE: Layout = {
   W: 1200,
   H: 440,
   boundary: { x: 236, y: 112, w: 740, h: 300 },
-  boundaryLabel: { at: [274, 140, "start"], text: "IntentGuard program on Solana", dot: [262, 135] },
+  boundaryLabel: { at: [274, 140, "start"], text: "Agent Vault Guard program on Solana", dot: [262, 135] },
   owner: [640, 52],
   node: { agent: [100, 214], gate1: [320, 214], pending: [470, 214], gate2: [640, 214], vault: [812, 214], recipient: [1104, 214], refused: [100, 372] },
   packet: { agent: [180, 214], gate1: [264, 214], pending: [470, 214], gate2: [584, 214], vault: [812, 214], recipient: [1104, 214], refused: [100, 372] },
@@ -179,7 +179,7 @@ const TALL: Layout = {
   W: 360,
   H: 640,
   boundary: { x: 12, y: 118, w: 244, h: 420 },
-  boundaryLabel: { at: [244, 526, "end"], text: "IntentGuard program", dot: [116, 521] },
+  boundaryLabel: { at: [244, 526, "end"], text: "Agent Vault Guard program", dot: [90, 521] },
   owner: [308, 352],
   node: { agent: [64, 52], gate1: [64, 176], pending: [64, 262], gate2: [64, 352], vault: [64, 452], recipient: [64, 592], refused: [308, 60] },
   packet: { agent: [64, 104], gate1: [64, 140], pending: [64, 262], gate2: [64, 322], vault: [64, 452], recipient: [64, 592], refused: [308, 60] },
@@ -403,7 +403,7 @@ function Diagram({
   const lampOrder = f.pass ? LAMP_ORDER[f.pass] : LAMP_ORDER.propose;
   const fs = L.font;
   const description =
-    "Schematic of an IntentGuard payment. The AI agent's request passes a policy gate in the Solana program, waits as a pending proposal, and only moves SOL from the vault to the approved recipient after the owner signs and the program checks the policy again. An over-limit request is refused at the policy gate.";
+    "Schematic of an Agent Vault Guard payment. The AI agent's request passes a policy gate in the Solana program, waits as a pending proposal, and only moves SOL from the vault to the approved recipient after the owner signs and the program checks the policy again. An over-limit request is refused at the policy gate.";
 
   const hotspot = (target: Pt | "bus" | "owner", cx: number, cy: number, r: number) => (
     <circle

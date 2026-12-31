@@ -75,7 +75,7 @@ export class AgentChain {
     }
   }
 
-  /** Returns null when the address is empty or is not an IntentGuard vault. */
+  /** Returns null when the address is empty or is not an Agent Vault Guard vault. */
   async fetchVault(vault: PublicKey) {
     const info = await this.connection.getAccountInfo(vault, "confirmed");
     if (!info || !info.owner.equals(this.program.programId)) return null;

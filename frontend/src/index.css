@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
- * IntentGuard: security printing for autonomous money.
+ * Agent Vault Guard: security printing for autonomous money.
  * Colour is semantic: lime = cleared or verified, cyan = system and network,
  * amber = waiting for the owner, coral = refused. Nothing else glows.
  * Instrument Serif is the voice of the payment instruction, Plex Sans is the

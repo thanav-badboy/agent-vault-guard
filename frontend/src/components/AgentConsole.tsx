@@ -109,7 +109,7 @@ export function AgentConsole({ state, agent }: { state: VaultState; agent: Agent
       )}
       {notConfigured && (
         <Notice tone="warn" title="Gemini isn't configured">
-          Add GEMINI_API_KEY to backend/.env. IntentGuard never makes up an AI response.
+          Add GEMINI_API_KEY to backend/.env. Agent Vault Guard never makes up an AI response.
         </Notice>
       )}
       {pendingExists && !response && (

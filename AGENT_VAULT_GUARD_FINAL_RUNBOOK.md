@@ -1,6 +1,6 @@
-# INTENTGUARD_FINAL_RUNBOOK.md — Master Hackathon Execution Guide
+# AGENT_VAULT_GUARD_FINAL_RUNBOOK.md — Master Hackathon Execution Guide
 
-**Project:** IntentGuard  
+**Project:** Agent Vault Guard  
 **Tagline:** Human control for autonomous money.  
 **Hackathon:** MLH Solana Hackathon (November 6–8, 2026)  
 **Document Purpose:** The single master operational guide for executing the hackathon build, testing, deployment, demo, and submission.
@@ -9,7 +9,7 @@
 
 ## 1. Master Execution Strategy
 
-IntentGuard must be built as a **strict vertical slice**:
+Agent Vault Guard must be built as a **strict vertical slice**:
 - 1 Program-controlled SOL Vault PDA
 - 1 Authorized Agent Keypair
 - 1 Approved Recipient Address
@@ -45,7 +45,7 @@ Use these exact prompts sequentially when instructing Claude Code to implement e
 
 ### Prompt for Milestone 1: Smart Contract Core
 ```markdown
-Initialize the Anchor program for IntentGuard following `docs/ARCHITECTURE.md` and `docs/BUILD_PLAN.md`.
+Initialize the Anchor program for Agent Vault Guard following `docs/ARCHITECTURE.md` and `docs/BUILD_PLAN.md`.
 Requirements:
 1. Initialize Anchor workspace in `programs/intentguard/`.
 2. Define the `Vault` and `PaymentProposal` account structs with proper sizes, seeds, and bumps.
@@ -73,7 +73,7 @@ Requirements:
 
 ### Prompt for Milestone 3: Solana Devnet Deployment
 ```markdown
-Deploy the IntentGuard Anchor program to Solana Devnet following Milestone 3 in `docs/BUILD_PLAN.md`.
+Deploy the Agent Vault Guard Anchor program to Solana Devnet following Milestone 3 in `docs/BUILD_PLAN.md`.
 Requirements:
 1. Configure deployer keypair and verify Devnet SOL balance.
 2. Build the program and deploy to Devnet: `anchor deploy --provider.cluster devnet`.
@@ -127,7 +127,7 @@ Requirements:
 The current script is the 2-minute version in `docs/SUBMISSION.md`. The longer outline below is kept for reference:
 
 1. **The Hook (0:00 - 0:30):**
-   - Open on title slide: "IntentGuard: Human control for autonomous money."
+   - Open on title slide: "Agent Vault Guard: Human control for autonomous money."
    - Explain the core dilemma: AI agents need financial agency, but giving them private keys leads to catastrophic hacks and prompt injections.
 2. **The Architecture (0:30 - 1:00):**
    - Show the simple triad diagram: "AI proposes. The owner decides. Solana enforces."
@@ -149,7 +149,7 @@ The current script is the 2-minute version in `docs/SUBMISSION.md`. The longer o
    - Submit prompt. Show on-screen error banner: *"Transaction failed: AmountExceedsPolicyLimit (0x1772)"*.
    - Point out: "Even if prompted maliciously, Solana physically blocks unauthorized transfers."
 6. **Wrap-up (2:50 - 3:00):**
-   - Reiterate: "IntentGuard brings safe, non-custodial financial autonomy to AI agents on Solana. Thank you!"
+   - Reiterate: "Agent Vault Guard brings safe, non-custodial financial autonomy to AI agents on Solana. Thank you!"
 
 ---
 
@@ -168,7 +168,7 @@ Before recording or submitting, verify each item:
 
 ## 6. Devpost Submission Checklist
 
-- [ ] Project Title: `IntentGuard`
+- [ ] Project Title: `Agent Vault Guard`
 - [ ] Elevator Pitch: `Human control for autonomous money.`
 - [ ] Category: AI & Autonomous Agents / Solana Track
 - [ ] Public GitHub URL provided.

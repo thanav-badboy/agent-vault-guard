@@ -1,7 +1,7 @@
-# CLAUDE.md — IntentGuard Operational Guide for Claude Code
+# CLAUDE.md — Agent Vault Guard Operational Guide for Claude Code
 
 ## Project Identity
-- **Project Name:** IntentGuard
+- **Project Name:** Agent Vault Guard
 - **Event:** MLH Solana Hackathon (November 6–8, 2026)
 - **Tagline:** Human control for autonomous money.
 - **Core Principle:** AI proposes. The owner decides. Solana enforces.
@@ -11,7 +11,7 @@
 ## Mission & Goal
 AI agents are increasingly autonomous and capable of generating financial transactions. Granting an AI agent direct access to private keys or arbitrary execution rights over funds is a catastrophic security vulnerability. 
 
-**IntentGuard solves this by enforcing an architectural barrier:**
+**Agent Vault Guard solves this by enforcing an architectural barrier:**
 1. AI agents can **only propose** payments within strict on-chain guardrails.
 2. The human owner retains **sole authorization power** via Phantom wallet.
 3. The Solana smart contract **independently validates and enforces** spending policy at runtime before a single lamport leaves the vault.

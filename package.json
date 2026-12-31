@@ -1,5 +1,5 @@
 {
-  "name": "intentguard",
+  "name": "agent-vault-guard",
   "private": true,
   "license": "MIT",
   "devDependencies": {

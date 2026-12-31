@@ -1,5 +1,5 @@
 # ==========================================
-# IntentGuard - Safe .gitignore Configuration
+# Agent Vault Guard - Safe .gitignore Configuration
 # ==========================================
 
 # Secrets and Private Credentials (CRITICAL)
@@ -13,6 +13,9 @@ deploy-keypair.json
 agent-keypair.json
 owner-keypair.json
 wallet-keypair.json
+wallet.json
+*-wallet.json
+*_wallet.json
 secrets/
 .secret/
 private/
@@ -25,6 +28,7 @@ private/
 .env.development.local
 .env.test.local
 .env.production.local
+*.env
 
 # Node.js & Dependencies
 node_modules/
@@ -47,6 +51,24 @@ target/
 .anchor/
 test-ledger/
 **/*.rs.bk
+
+# Local Databases
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# Demo Videos & Temporary Recordings
+*.mp4
+*.mov
+*.webm
+/recordings/
+/demo-video/
+/video-output/
 
 # Local Logs & Diagnostics
 logs/

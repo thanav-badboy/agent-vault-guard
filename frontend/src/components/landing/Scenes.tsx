@@ -154,7 +154,7 @@ export function SceneBoundary({ animate }: { animate: boolean }) {
         style={animate ? { animationDuration: "1.5s", animationDelay: "0.1s" } : undefined}
       />
       <g {...A(animate, "appear", 0.9)}>
-        <Txt x={214} y={98} size={14.5} fill={C.guard}>IntentGuard program</Txt>
+        <Txt x={214} y={98} size={14.5} fill={C.guard}>Agent Vault Guard program</Txt>
         <Txt x={214} y={116} size={13} fill={C.faint}>holds the vault, enforces the policy</Txt>
       </g>
 
@@ -332,7 +332,7 @@ function Pipeline({ x, top, gap, checks, start, step, tone, animate }: { x: numb
 
 export function SceneChecks({ animate }: { animate: boolean }) {
   return (
-    <Svg h={490} label="Two pipelines inside the IntentGuard program read the same policy from the vault account. propose_payment, signed by the agent, checks five rules and records a pending proposal. approve_and_execute_payment, signed by the owner, checks seven rules and releases the SOL.">
+    <Svg h={490} label="Two pipelines inside the Agent Vault Guard program read the same policy from the vault account. propose_payment, signed by the agent, checks five rules and records a pending proposal. approve_and_execute_payment, signed by the owner, checks seven rules and releases the SOL.">
       <rect x={176} y={14} width={188} height={70} rx={12} fill={C.raised} stroke={C.line} />
       <Txt x={194} y={40} size={14.5} fill={C.fg} weight={500}>Vault account</Txt>
       <Txt x={194} y={60} size={12.5} mono fill={C.muted}>limit 0.5 SOL</Txt>

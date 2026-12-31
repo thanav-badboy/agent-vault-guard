@@ -1,6 +1,6 @@
-# PRODUCT.md — IntentGuard Product Specification
+# PRODUCT.md — Agent Vault Guard Product Specification
 
-**Project Name:** IntentGuard  
+**Project Name:** Agent Vault Guard  
 **Tagline:** Human control for autonomous money.  
 **Hackathon:** MLH Solana Hackathon (November 6–8, 2026)  
 **Target Platform:** Solana Devnet, Phantom Wallet, Modern Web  
@@ -17,8 +17,8 @@ However, integrating AI agents with financial rails currently presents a critica
 2. **The Off-Chain Illusion:** Implementing spending limits solely on a Node.js backend or database server is fundamentally fragile. A server-side bug, an administrative compromise, or an internal API bypass completely defeats the safeguard.
 3. **The Manual Bottleneck:** Forcing human developers to manually craft every blockchain transaction destroys the autonomy and utility of the agent.
 
-### The Solution: IntentGuard
-IntentGuard introduces an on-chain **Intent & Policy Firewall**. The AI agent is given an authorized identity, but is restricted by a Solana smart contract to only **propose** payments that conform to strict policy limits. The human owner retains non-custodial authorization via their Phantom wallet. Funds are held in a Program Derived Address (PDA) vault and can only be disbursed if the smart contract mathematically verifies both the policy compliance and the owner's signature.
+### The Solution: Agent Vault Guard
+Agent Vault Guard introduces an on-chain **Intent & Policy Firewall**. The AI agent is given an authorized identity, but is restricted by a Solana smart contract to only **propose** payments that conform to strict policy limits. The human owner retains non-custodial authorization via their Phantom wallet. Funds are held in a Program Derived Address (PDA) vault and can only be disbursed if the smart contract mathematically verifies both the policy compliance and the owner's signature.
 
 ---
 
@@ -27,12 +27,12 @@ IntentGuard introduces an on-chain **Intent & Policy Firewall**. The AI agent is
 ### Persona A: The AI Agent Developer ("Alex")
 - **Profile:** Software engineer building autonomous agent swarms that run on background servers and perform automated infrastructure provisioning.
 - **Pain Point:** Wants agents to pay for API usage and compute credits automatically, but is terrified of storing a hot wallet private key in a server `.env` file where a hallucinating prompt could send 50 SOL to an attacker.
-- **IntentGuard Benefit:** Alex deposits 1 SOL into an IntentGuard vault, whitelists the compute vendor's public key, sets a 0.25 SOL cap, and gives the agent proposing rights. Even if the agent goes rogue, it cannot touch unapproved addresses or exceed the limit.
+- **Agent Vault Guard Benefit:** Alex deposits 1 SOL into an Agent Vault Guard vault, whitelists the compute vendor's public key, sets a 0.25 SOL cap, and gives the agent proposing rights. Even if the agent goes rogue, it cannot touch unapproved addresses or exceed the limit.
 
 ### Persona B: The DAO / Treasury Operator ("Maya")
 - **Profile:** Treasury manager delegating micro-payments and recurring bounties to AI coordination bots.
 - **Pain Point:** Multi-sig setups are too slow and bulky for micro-payments, while single-sig bot wallets create liability.
-- **IntentGuard Benefit:** Provides a streamlined human-in-the-loop workflow where the AI prepares everything, validates intent, and surfaces one-click Phantom approval requests with full cryptographic auditability.
+- **Agent Vault Guard Benefit:** Provides a streamlined human-in-the-loop workflow where the AI prepares everything, validates intent, and surfaces one-click Phantom approval requests with full cryptographic auditability.
 
 ---
 
@@ -49,7 +49,7 @@ IntentGuard introduces an on-chain **Intent & Policy Firewall**. The AI agent is
 
 ```mermaid
 journey
-    title The IntentGuard User Journey
+    title The Agent Vault Guard User Journey
     section Vault Setup
       Connect Phantom Wallet: 5: Human Owner
       Create SOL Vault PDA: 5: Human Owner
@@ -72,7 +72,7 @@ journey
 ```
 
 ### Step-by-Step Flow:
-1. **Wallet Connection:** The owner lands on the IntentGuard web application and connects their Phantom wallet on Solana Devnet.
+1. **Wallet Connection:** The owner lands on the Agent Vault Guard web application and connects their Phantom wallet on Solana Devnet.
 2. **Vault Initialization:** The owner creates a dedicated `Vault` PDA tied to their public key.
 3. **Policy Configuration:** In the UI, the owner defines:
    - **Authorized Agent:** The public key of the backend service agent.

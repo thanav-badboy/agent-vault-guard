@@ -23,13 +23,13 @@ const SCENES: Scene[] = [
       ["Checks before money moves", "None"],
     ],
     Art: SceneRisk,
-    caption: "A typical agent setup, without IntentGuard.",
+    caption: "A typical agent setup, without Agent Vault Guard.",
   },
   {
     n: "02",
     nav: "The draft",
-    title: "IntentGuard takes the pen away.",
-    body: "Funds sit in a vault owned by the IntentGuard program. The agent keeps one ability: drafting a payment and recording it on-chain. It can ask. It can't sign.",
+    title: "Agent Vault Guard takes the pen away.",
+    body: "Funds sit in a vault owned by the Agent Vault Guard program. The agent keeps one ability: drafting a payment and recording it on-chain. It can ask. It can't sign.",
     facts: [
       ["The agent can call", "propose_payment"],
       ["Funds moved", "None"],
@@ -55,7 +55,7 @@ const SCENES: Scene[] = [
     title: "Solana checks every line. Twice.",
     body: "The program verifies the agent, the recipient, the limit, the vault's balance and the proposal's state when the agent proposes, and again when you approve. A compromised backend can't skip a step.",
     facts: [
-      ["Runs in", "The IntentGuard program"],
+      ["Runs in", "The Agent Vault Guard program"],
       ["Checked", "On proposal and on approval"],
     ],
     Art: SceneChecks,
@@ -112,7 +112,7 @@ export function Story() {
   return (
     <section id="how" aria-labelledby="story-title" className="scroll-mt-16 border-t border-line">
       <h2 id="story-title" className="sr-only">
-        How IntentGuard works, in five steps
+        How Agent Vault Guard works, in five steps
       </h2>
       {pinned ? <PinnedStory /> : <StackedStory />}
     </section>
