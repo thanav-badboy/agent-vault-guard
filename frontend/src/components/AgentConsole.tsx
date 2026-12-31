@@ -1,11 +1,19 @@
 import { Bot, Check, Loader2, ShieldAlert, ShieldX, Sparkles } from "lucide-react";
 import { FormEvent, useState } from "react";
-import { AgentStatus, ProposeResponse, submitPrompt } from "../lib/api";
+import { AgentStatus, ProposeResponse, SubmittedIntent, submitPrompt } from "../lib/api";
 import { shorten } from "../lib/chain";
 import type { VaultState } from "../lib/useVaultState";
 import { Button, EnforcementTag, ExplorerLink, Panel } from "./ui";
 
-export function AgentConsole({ state, agent }: { state: VaultState; agent: AgentStatus | null }) {
+export function AgentConsole({
+  state,
+  agent,
+  onSubmitted,
+}: {
+  state: VaultState;
+  agent: AgentStatus | null;
+  onSubmitted: (submitted: SubmittedIntent | null) => void;
+}) {
   const label = agent?.recipientLabel ?? "server host";
   const examples = [
     { text: `Pay 0.01 SOL to ${label} for compute credits`, tone: "valid" },
@@ -14,13 +22,21 @@ export function AgentConsole({ state, agent }: { state: VaultState; agent: Agent
   const [prompt, setPrompt] = useState("");
   const [busy, setBusy] = useState(false);
   const [response, setResponse] = useState<ProposeResponse | null>(null);
+  const [responseNonce, setResponseNonce] = useState<string | null>(null);
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     if (!prompt.trim() || !state.vaultAddress) return;
     setBusy(true);
     setResponse(null);
-    const result = await submitPrompt(prompt.trim(), state.vaultAddress.toBase58());
+    // The program numbers proposals in order, so this request becomes the next one. The
+    // review screen uses that number to show these details only for this proposal.
+    const vault = state.vaultAddress.toBase58();
+    const nonce = ((state.proposal ? BigInt(state.proposal.nonce.toString()) : 0n) + 1n).toString();
+    setResponseNonce(nonce);
+    onSubmitted({ vault, nonce, details: null });
+    const result = await submitPrompt(prompt.trim(), vault);
+    onSubmitted(result.status === "PROPOSED" ? { vault, nonce, details: result } : null);
     setResponse(result);
     setBusy(false);
     await state.refresh();
@@ -118,7 +134,11 @@ export function AgentConsole({ state, agent }: { state: VaultState; agent: Agent
         </Notice>
       )}
       {/* A "needs your approval" notice is out of date once that proposal is resolved. */}
-      {response && (response.status !== "PROPOSED" || pendingExists) && <Outcome response={response} />}
+      {/* "Needs your approval" is shown only while the proposal it describes is the one waiting. */}
+      {response &&
+        (response.status !== "PROPOSED" || (pendingExists && state.proposal?.nonce.toString() === responseNonce)) && (
+          <Outcome response={response} />
+        )}
     </Panel>
   );
 }
@@ -131,6 +151,15 @@ function Notice({ tone, title, children }: { tone: "warn"; title: string; childr
     </div>
   );
 }
+
+/**
+ * Whether the backend stopped before it tried to send a transaction. Everything else, such as
+ * a timeout or a lost connection, may have happened after the agent's transaction was sent.
+ */
+const stoppedBeforeSending = (response: ProposeResponse) =>
+  response.status === "AI_ERROR" ||
+  response.status === "RATE_LIMITED" ||
+  (response.status === "INVALID_REQUEST" && response.code !== "SERVER_ERROR");
 
 function Outcome({ response }: { response: ProposeResponse }) {
   if (response.status === "PROPOSED") {
@@ -183,6 +212,25 @@ function Outcome({ response }: { response: ProposeResponse }) {
     );
   }
 
+  if (!stoppedBeforeSending(response)) {
+    return (
+      <div className="rise mt-4 rounded-lg border border-warn/30 bg-warn-dim/50 p-4 text-sm" role="alert">
+        <p className="flex items-center gap-2 font-semibold text-warn">
+          <ShieldAlert size={16} aria-hidden /> Outcome unknown
+        </p>
+        <p className="mt-1 text-muted">
+          {response.code === "SUBMISSION_FAILED"
+            ? "The backend didn't get a confirmed result from Solana Devnet. The network may be slow, or the agent may have no SOL for fees."
+            : response.message}
+        </p>
+        <p className="mt-1 text-xs text-faint">
+          This page can't confirm whether the agent's transaction was sent. Check Devnet activity before trying
+          again. Vault funds can't move without your approval.
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div className="rise mt-4 rounded-lg border border-warn/30 bg-warn-dim/50 p-4 text-sm" role="alert">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -192,7 +240,7 @@ function Outcome({ response }: { response: ProposeResponse }) {
         <EnforcementTag where="off-chain" />
       </div>
       <p className="mt-1 text-muted">{response.message}</p>
-      <p className="mt-1 text-xs text-faint">Nothing was sent to Solana.</p>
+      <p className="mt-1 text-xs text-faint">The request stopped before any transaction was sent to Solana.</p>
     </div>
   );
 }

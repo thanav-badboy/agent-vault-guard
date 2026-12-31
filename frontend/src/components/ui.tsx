@@ -137,6 +137,23 @@ export function ExplorerLink({ href, children = "View on Solana Explorer" }: { h
 
 export function TxNotice({ result }: { result: TxResult | null }) {
   if (!result) return null;
+  if (result.kind === "unknown") {
+    return (
+      <div className="rise mt-3 rounded-lg border border-warn/30 bg-warn-dim/50 p-3 text-sm" role="alert">
+        <p className="font-medium text-warn">{result.label}: status not confirmed</p>
+        <p className="mt-0.5 text-muted">
+          The transaction status could not be confirmed. It may still have gone through. Check Devnet activity
+          before trying again.
+        </p>
+        <p className="mt-1 break-words text-xs text-faint">{result.message}</p>
+        {result.url && (
+          <div className="mt-1">
+            <ExplorerLink href={result.url} />
+          </div>
+        )}
+      </div>
+    );
+  }
   return result.kind === "success" ? (
     <div className="rise mt-3 rounded-lg border border-guard/30 bg-guard-dim/60 p-3 text-sm" role="status">
       <p className="flex items-center gap-1.5 font-medium text-guard">

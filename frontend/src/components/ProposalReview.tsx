@@ -2,8 +2,8 @@ import { useConnection, useWallet } from "@solana/wallet-adapter-react";
 import { VersionedTransaction } from "@solana/web3.js";
 import { BN } from "@anchor-lang/core";
 import { ArrowRight, Check, CircleX, Info, Lock, RefreshCw } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
-import { fetchIntentDetails, IntentDetails } from "../lib/api";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { fetchIntentDetails, IntentDetails, SubmittedIntent } from "../lib/api";
 import { explorerAddress, formatSol, programErrorByCode } from "../lib/chain";
 import { useSendTransaction } from "../lib/useSendTransaction";
 import type { VaultState } from "../lib/useVaultState";
@@ -17,7 +17,7 @@ type Simulation =
 
 const toHex = (bytes: number[]) => bytes.map((b) => b.toString(16).padStart(2, "0")).join("");
 
-export function ProposalReview({ state }: { state: VaultState }) {
+export function ProposalReview({ state, submitted }: { state: VaultState; submitted: SubmittedIntent | null }) {
   const { connection } = useConnection();
   const { publicKey } = useWallet();
   const { proposal, vault, vaultAddress, proposalAddress, program } = state;
@@ -25,8 +25,21 @@ export function ProposalReview({ state }: { state: VaultState }) {
   const nonce = proposal?.nonce.toString();
   const approve = useSendTransaction(state.refresh);
   const reject = useSendTransaction(state.refresh);
+  // The vault and proposal each result belongs to, so it never appears under another one.
+  const [approveKey, setApproveKey] = useState<string | null>(null);
+  const [rejectKey, setRejectKey] = useState<string | null>(null);
   const [simulation, setSimulation] = useState<Simulation>({ state: "running" });
-  const [details, setDetails] = useState<IntentDetails | null>(null);
+  const latestSimulation = useRef(0);
+  const proposalKey = vaultAddress && nonce ? `${vaultAddress.toBase58()}:${nonce}` : null;
+  const [lookup, setLookup] = useState<{ key: string; details: IntentDetails | null } | null>(null);
+  // A proposal sent from this page already has its details in the backend's reply. The lookup
+  // covers a reload, and can run before the backend has saved a new proposal's details.
+  // Both are used only for the vault and proposal on screen.
+  const own = submitted && `${submitted.vault}:${submitted.nonce}` === proposalKey ? submitted : null;
+  const found = lookup && lookup.key === proposalKey ? lookup : null;
+  const details = own?.details ?? found?.details ?? null;
+  // Until both sources have answered, a hash mismatch could still turn up.
+  const checking = !details && (own !== null || found === null);
 
   const buildApprove = useCallback(() => {
     return program.methods
@@ -41,8 +54,13 @@ export function ProposalReview({ state }: { state: VaultState }) {
   }, [program, nonce, publicKey, vaultAddress, proposalAddress, proposal]);
 
   const simulate = useCallback(async () => {
+    // A slow simulation of an earlier proposal must not overwrite this one's result.
+    const run = ++latestSimulation.current;
+    const report = (next: Simulation) => {
+      if (run === latestSimulation.current) setSimulation(next);
+    };
     if (!isPending || !publicKey || !proposal || !vaultAddress) return;
-    setSimulation({ state: "running" });
+    report({ state: "running" });
     try {
       const tx = await buildApprove();
       tx.feePayer = publicKey;
@@ -66,7 +84,7 @@ export function ProposalReview({ state }: { state: VaultState }) {
         const custom = (value.err as { InstructionError?: [number, { Custom?: number }] }).InstructionError?.[1]?.Custom;
         const known = custom === undefined ? undefined : programErrorByCode(custom);
         const text = JSON.stringify(value.err);
-        setSimulation({
+        report({
           state: "failed",
           message: known
             ? `${known.msg} (${known.name})`
@@ -76,7 +94,7 @@ export function ProposalReview({ state }: { state: VaultState }) {
         });
         return;
       }
-      setSimulation({
+      report({
         state: "ok",
         vaultChange: BigInt(value.accounts?.[0]?.lamports ?? vaultBefore) - BigInt(vaultBefore),
         recipientChange: BigInt(value.accounts?.[1]?.lamports ?? recipientBefore) - BigInt(recipientBefore),
@@ -84,7 +102,7 @@ export function ProposalReview({ state }: { state: VaultState }) {
       });
     } catch (error) {
       console.warn("Simulation failed:", error);
-      setSimulation({ state: "unavailable", message: "Couldn't run the simulation. Try again." });
+      report({ state: "unavailable", message: "Couldn't run the simulation. Try again." });
     }
   }, [buildApprove, connection, isPending, proposal, publicKey, vaultAddress]);
 
@@ -95,11 +113,19 @@ export function ProposalReview({ state }: { state: VaultState }) {
   }, [isPending, nonce, vault?.maxAmountLamports.toString(), vault?.approvedRecipient.toBase58()]);
 
   useEffect(() => {
-    setDetails(null);
-    if (isPending && nonce && vaultAddress) {
-      void fetchIntentDetails(vaultAddress.toBase58(), nonce).then(setDetails);
-    }
-  }, [isPending, nonce, vaultAddress]);
+    if (!isPending || !nonce || !vaultAddress || !proposalKey) return;
+    // Ignore a late reply for an earlier proposal, which would look like a hash mismatch.
+    let active = true;
+    void fetchIntentDetails(vaultAddress.toBase58(), nonce).then((result) => {
+      if (active) setLookup({ key: proposalKey, details: result });
+    });
+    return () => {
+      active = false;
+    };
+  }, [isPending, nonce, vaultAddress, proposalKey]);
+
+  const approveResult = approveKey === proposalKey ? approve.result : null;
+  const rejectResult = rejectKey === proposalKey ? reject.result : null;
 
   if (!isPending || !proposal || !vault) {
     return (
@@ -120,8 +146,8 @@ export function ProposalReview({ state }: { state: VaultState }) {
             </p>
           </div>
         </div>
-        <TxNotice result={approve.result} />
-        <TxNotice result={reject.result} />
+        <TxNotice result={approveResult} />
+        <TxNotice result={rejectResult} />
       </Panel>
     );
   }
@@ -193,12 +219,16 @@ export function ProposalReview({ state }: { state: VaultState }) {
               </dl>
             </>
           ) : (
-            <p className="mt-1.5 text-muted">Not available from this backend session. Rely on the on-chain details here.</p>
+            <p className="mt-1.5 text-muted">
+              {checking
+                ? "Loading the original request…"
+                : "Not available from this backend session. Rely on the on-chain details here."}
+            </p>
           )}
           <p className="mt-3 border-t border-line pt-2.5 font-mono text-[11px] text-faint">
             <span className="break-all">Intent hash {hash.slice(0, 20)}…</span>
-            {hashMatches === true && <span className="ml-1 text-guard">✓ matches this request</span>}
-            {hashMatches === false && <span className="ml-1 text-danger">✕ does NOT match this request</span>}
+            {hashMatches === true && <span className="ml-1 text-guard">✓ Backend record matches the on-chain hash</span>}
+            {hashMatches === false && <span className="ml-1 text-danger">✕ Backend record does NOT match the on-chain hash. Approval is disabled.</span>}
           </p>
         </div>
       </div>
@@ -259,31 +289,35 @@ export function ProposalReview({ state }: { state: VaultState }) {
             variant="danger"
             busy={Boolean(reject.pending)}
             disabled={busy}
-            onClick={() =>
-              void reject.send("Reject", () =>
+            onClick={() => {
+              setRejectKey(proposalKey);
+              void reject.send(`Proposal ${nonce} rejection`, () =>
                 program.methods
                   .rejectPayment()
                   .accountsPartial({ owner: publicKey!, vault: vaultAddress!, proposal: proposalAddress! })
                   .transaction()
-              )
-            }
+              );
+            }}
           >
             Reject
           </Button>
           <Button
             busy={Boolean(approve.pending)}
-            disabled={busy || simulation.state !== "ok"}
-            onClick={() => void approve.send("Payment", buildApprove)}
+            disabled={busy || simulation.state !== "ok" || checking || hashMatches === false}
+            onClick={() => {
+              setApproveKey(proposalKey);
+              void approve.send(`Proposal ${nonce} payment`, buildApprove);
+            }}
             className="h-11 flex-1 px-6 md:flex-none"
           >
             {approve.pending ? "Confirm in Phantom…" : "Approve & execute"}
           </Button>
         </div>
       </div>
-      {(approve.result || reject.result) && (
+      {(approveResult || rejectResult) && (
         <div className="px-5 pb-4">
-          <TxNotice result={approve.result} />
-          <TxNotice result={reject.result} />
+          <TxNotice result={approveResult} />
+          <TxNotice result={rejectResult} />
         </div>
       )}
     </Panel>

@@ -54,6 +54,11 @@ export function formatSol(lamports: BN | bigint | number): string {
 export const programErrorByCode = (code: number) =>
   idl.errors.find((error) => error.code === code);
 
+/** Phantom reports a declined request as code 4001, "User rejected the request." */
+export const isDeclined = (error: unknown) =>
+  (error as { error?: { code?: unknown } } | null)?.error?.code === 4001 ||
+  (error instanceof Error && /^User rejected the request/i.test(error.message));
+
 /** Turns wallet, RPC and program failures into something a person can act on. */
 export function describeError(error: unknown): string {
   const text =
@@ -62,9 +67,6 @@ export function describeError(error: unknown): string {
       : typeof error === "object" && error !== null
         ? JSON.stringify(error)
         : String(error);
-  if (/reject/i.test(text) && /user|request/i.test(text)) {
-    return "You declined the request in Phantom. Nothing was sent.";
-  }
   const hex = /custom program error: 0x([0-9a-f]+)/i.exec(text)?.[1];
   const number = /Error Number: (\d+)/.exec(text)?.[1] ?? /"Custom":(\d+)/.exec(text)?.[1];
   const code = hex ? parseInt(hex, 16) : number ? Number(number) : null;

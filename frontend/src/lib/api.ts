@@ -24,6 +24,9 @@ export type IntentDetails = {
   model: string;
 };
 
+/** A request sent from this page and the proposal it creates. `details` is null until the backend replies. */
+export type SubmittedIntent = { vault: string; nonce: string; details: IntentDetails | null };
+
 export type ProposeResponse =
   | ({
       status: "PROPOSED";

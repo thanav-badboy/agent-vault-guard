@@ -10,7 +10,7 @@ import { ProposalReview } from "./components/ProposalReview";
 import { VaultCard } from "./components/VaultCard";
 import { VaultSetup } from "./components/VaultSetup";
 import { Address, NetworkPill } from "./components/ui";
-import { AgentStatus, fetchAgentStatus } from "./lib/api";
+import { AgentStatus, fetchAgentStatus, SubmittedIntent } from "./lib/api";
 import { explorerAddress, PROGRAM_ID, shorten } from "./lib/chain";
 import { useVaultState } from "./lib/useVaultState";
 
@@ -18,6 +18,7 @@ export default function App() {
   const { publicKey } = useWallet();
   const state = useVaultState();
   const [agent, setAgent] = useState<AgentStatus | null>(null);
+  const [submitted, setSubmitted] = useState<SubmittedIntent | null>(null);
 
   useEffect(() => {
     const load = () => void fetchAgentStatus().then(setAgent);
@@ -101,9 +102,9 @@ export default function App() {
                     until it's resolved, and this keeps the decision above the fold. */}
                 {(pending ? ["review", "console"] : ["console", "review"]).map((panel) =>
                   panel === "review" ? (
-                    <ProposalReview key="review" state={state} />
+                    <ProposalReview key="review" state={state} submitted={submitted} />
                   ) : (
-                    <AgentConsole key="console" state={state} agent={agent} />
+                    <AgentConsole key="console" state={state} agent={agent} onSubmitted={setSubmitted} />
                   )
                 )}
               </div>

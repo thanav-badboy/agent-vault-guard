@@ -1,11 +1,14 @@
 import { useConnection, useWallet } from "@solana/wallet-adapter-react";
 import { Transaction } from "@solana/web3.js";
 import { useCallback, useState } from "react";
-import { describeError, explorerTx } from "./chain";
+import { describeError, explorerTx, isDeclined } from "./chain";
 
 export type TxResult =
   | { kind: "success"; label: string; signature: string; url: string }
-  | { kind: "failed"; label: string; message: string; signature?: string; url?: string };
+  /** Definitely didn't take effect: it was never sent, or it failed on-chain. */
+  | { kind: "failed"; label: string; message: string; signature?: string; url?: string }
+  /** Reached Phantom, but whether it went through couldn't be established. */
+  | { kind: "unknown"; label: string; message: string; signature?: string; url?: string };
 
 /** Opens Phantom for approval, then reports what actually happened on Devnet. */
 export function useSendTransaction(onSettled: () => Promise<void> | void) {
@@ -20,12 +23,15 @@ export function useSendTransaction(onSettled: () => Promise<void> | void) {
       setPending(label);
       setResult(null);
       let signature: string | undefined;
+      let handedToPhantom = false;
+      let failedOnChain = false;
       try {
         const tx = await build();
         const latest = await connection.getLatestBlockhash("confirmed");
         tx.feePayer = publicKey;
         tx.recentBlockhash = latest.blockhash;
 
+        handedToPhantom = true;
         signature = await sendTransaction(tx, connection);
         let onChainError: unknown = null;
         try {
@@ -39,16 +45,20 @@ export function useSendTransaction(onSettled: () => Promise<void> | void) {
           if (typeof error !== "object" || error === null || error instanceof Error) throw error;
           onChainError = error;
         }
-        if (onChainError) throw new Error(JSON.stringify(onChainError));
+        if (onChainError) {
+          failedOnChain = true;
+          throw new Error(JSON.stringify(onChainError));
+        }
 
         setResult({ kind: "success", label, signature, url: explorerTx(signature) });
         return true;
       } catch (error) {
         console.warn(`${label} failed:`, error);
+        const declined = handedToPhantom && !signature && isDeclined(error);
         setResult({
-          kind: "failed",
+          kind: !handedToPhantom || declined || failedOnChain ? "failed" : "unknown",
           label,
-          message: describeError(error),
+          message: declined ? "You declined the request in Phantom. Nothing was sent." : describeError(error),
           signature,
           url: signature ? explorerTx(signature) : undefined,
         });
