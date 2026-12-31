@@ -6,7 +6,6 @@ AI proposes. The owner decides. Solana enforces.
 [![Solana Devnet](https://img.shields.io/badge/Solana-Devnet-14F195?logo=solana&logoColor=black)](https://explorer.solana.com/address/HUcVUeiiuJhTmzDzJDEgJ7tkejGmmKFTapaXvLVvkjcE?cluster=devnet)
 [![Anchor](https://img.shields.io/badge/Anchor-1.1.2-purple)](#tech-stack)
 [![Gemini](https://img.shields.io/badge/AI-Gemini%20Flash-4285F4)](#tech-stack)
-[![MLH](https://img.shields.io/badge/MLH-Solana%20Hackathon%202026-red)](#)
 
 AI agents can now prepare payments, but giving an agent a wallet key means one prompt injection can drain it. Agent Vault Guard lets an agent **propose** payments from a program-controlled vault, while a Solana program enforces the owner's spending policy and **only the owner's Phantom signature** can release funds.
 
