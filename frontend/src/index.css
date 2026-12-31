@@ -1,0 +1,531 @@
+@import "tailwindcss";
+
+/*
+ * IntentGuard: security printing for autonomous money.
+ * Colour is semantic: lime = cleared or verified, cyan = system and network,
+ * amber = waiting for the owner, coral = refused. Nothing else glows.
+ * Instrument Serif is the voice of the payment instruction, Plex Sans is the
+ * interface, Plex Mono is reserved for machine data.
+ */
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-ink: #07090b;
+  --color-panel: #0d1013;
+  --color-raised: #141820;
+  --color-line: #1d232a;
+  --color-line-strong: #2b333c;
+  --color-fg: #e9edf0;
+  --color-muted: #9aa4ad;
+  --color-faint: #7a858f;
+
+  --color-guard: #c5f24a;
+  --color-guard-dim: #1a220c;
+  --color-sys: #62d3e6;
+  --color-sys-dim: #0c2126;
+  --color-warn: #f2b84b;
+  --color-warn-dim: #2b2110;
+  --color-danger: #ff7262;
+  --color-danger-dim: #2c1512;
+}
+
+html,
+body {
+  background: var(--color-ink);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100vh;
+}
+
+::selection {
+  background: rgb(197 242 74 / 0.28);
+  color: var(--color-fg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-guard);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Small interface labels: sentence case, never shouted. */
+.label-sm {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgb(242 184 75 / 0.4);
+  }
+  100% {
+    box-shadow: 0 0 0 9px rgb(242 184 75 / 0);
+  }
+}
+
+@keyframes live-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* The owner's signature is written, not faded in. Paths use pathLength="1". */
+@keyframes ink-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* The program's clearing stamp lands once, firmly. */
+@keyframes stamp-land {
+  0% {
+    opacity: 0;
+    transform: scale(1.9) rotate(-26deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(0.95) rotate(-10deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-12deg);
+  }
+}
+
+@keyframes check-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.rise {
+  animation: rise 0.32s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.pulse-ring {
+  animation: pulse-ring 1.8s ease-out infinite;
+}
+
+.live-dot {
+  animation: live-dot 2.4s ease-in-out infinite;
+}
+
+.ink {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.ink-animate {
+  animation: ink-draw 1.25s cubic-bezier(0.6, 0.1, 0.3, 1) both;
+}
+
+.stamp {
+  transform: rotate(-12deg);
+}
+
+.stamp-animate {
+  animation: stamp-land 0.55s cubic-bezier(0.2, 0.8, 0.25, 1.15) both;
+}
+
+.check-animate {
+  animation: check-pop 0.35s cubic-bezier(0.2, 0.8, 0.25, 1.3) both;
+}
+
+.flow-dash {
+  stroke-dasharray: 4 8;
+  animation: flow-dash 0.9s linear infinite;
+}
+
+/*
+ * Schematic motion. Every movement stands for something the system does:
+ * a request travelling, a check passing, a gate opening or refusing.
+ */
+svg .check-animate,
+svg .halo,
+svg .orbit {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes halo {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.82);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.3);
+  }
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(2px);
+  }
+}
+
+@keyframes travel {
+  from {
+    opacity: 0;
+    transform: translate(var(--fx, 0px), var(--fy, 0px));
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes descend {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  8%,
+  92% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(var(--dy, 0px));
+  }
+}
+
+@keyframes door-a {
+  to {
+    transform: translateY(calc(-1 * var(--shift, 24px)));
+    fill: var(--color-guard);
+  }
+}
+
+@keyframes door-b {
+  to {
+    transform: translateY(var(--shift, 24px));
+    fill: var(--color-guard);
+  }
+}
+
+@keyframes door-refuse {
+  0% {
+    fill: var(--color-fg);
+    transform: translateX(0);
+  }
+  15% {
+    fill: var(--color-danger);
+  }
+  30% {
+    transform: translateX(-4px);
+  }
+  45% {
+    transform: translateX(4px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  75% {
+    transform: translateX(2px);
+  }
+  100% {
+    fill: var(--color-danger);
+    transform: translateX(0);
+  }
+}
+
+@keyframes lane-pass {
+  0% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  35%,
+  55% {
+    transform: translateX(var(--x1));
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(var(--x2));
+    opacity: 0;
+  }
+}
+
+@keyframes lane-bounce {
+  0% {
+    transform: translateX(0);
+  }
+  60% {
+    transform: translateX(var(--x1));
+  }
+  75% {
+    transform: translateX(calc(var(--x1) - 20px));
+  }
+  100% {
+    transform: translateX(calc(var(--x1) - 12px));
+  }
+}
+
+.appear {
+  animation: appear 0.5s ease both;
+}
+
+.fade-out {
+  animation: fade-out 0.4s ease both;
+}
+
+.halo {
+  animation: halo 1.8s ease-out infinite;
+}
+
+.orbit {
+  animation: orbit 48s linear infinite;
+}
+
+.glow-pulse {
+  animation: glow-pulse 2.4s ease-in-out infinite;
+}
+
+.shake {
+  animation: shake 0.45s ease both;
+}
+
+.travel {
+  animation: travel 0.8s cubic-bezier(0.3, 0.7, 0.2, 1) both;
+}
+
+.descend {
+  animation: descend 1.5s linear both;
+}
+
+.door-a {
+  animation: door-a 0.6s cubic-bezier(0.3, 0.7, 0.2, 1) both;
+}
+
+.door-b {
+  animation: door-b 0.6s cubic-bezier(0.3, 0.7, 0.2, 1) both;
+}
+
+.door-refuse {
+  animation: door-refuse 0.6s ease both;
+}
+
+.lane-pass {
+  animation: lane-pass 1.9s cubic-bezier(0.45, 0, 0.3, 1) both;
+}
+
+.lane-bounce {
+  animation: lane-bounce 1.2s cubic-bezier(0.45, 0, 0.3, 1) both;
+}
+
+/* Story scenes cross-fade in place while the stage stays pinned. */
+.scene-copy {
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s ease;
+}
+
+.scene-copy[data-active="false"] {
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+}
+
+.story-progress {
+  transform-origin: top;
+  transform: scaleY(var(--story-progress, 0));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .pulse-ring,
+  .live-dot,
+  .ink-animate,
+  .stamp-animate,
+  .check-animate,
+  .flow-dash,
+  .appear,
+  .fade-out,
+  .halo,
+  .orbit,
+  .glow-pulse,
+  .shake,
+  .travel,
+  .descend,
+  .door-a,
+  .door-b,
+  .door-refuse,
+  .lane-pass,
+  .lane-bounce {
+    animation: none;
+  }
+  .scene-copy,
+  .circuit *,
+  .circuit-stage * {
+    transition: none !important;
+  }
+}
+
+/* Wallet adapter button, restyled to match the console. */
+.wallet-adapter-button.wallet-adapter-button-trigger {
+  background: var(--color-raised);
+  border: 1px solid var(--color-line-strong);
+  border-radius: 8px;
+  color: var(--color-fg);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  height: 38px;
+  padding: 0 14px;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+
+.wallet-adapter-button.wallet-adapter-button-trigger:not([disabled]):hover {
+  background: var(--color-line);
+  border-color: var(--color-faint);
+}
+
+.wallet-adapter-button-trigger .wallet-adapter-button-start-icon,
+.wallet-adapter-button-trigger .wallet-adapter-button-start-icon img {
+  height: 18px;
+  width: 18px;
+}
+
+/* Calls to action use the same wallet button, in the primary style. */
+.cta-wallet .wallet-adapter-button.wallet-adapter-button-trigger {
+  background: var(--color-guard);
+  border-color: var(--color-guard);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  height: 48px;
+  padding: 0 22px;
+}
+
+.cta-wallet .wallet-adapter-button.wallet-adapter-button-trigger:not([disabled]):hover {
+  background: #d4f86d;
+  border-color: #d4f86d;
+}
+
+.wallet-adapter-modal-wrapper {
+  font-family: var(--font-sans);
+}
+
+/*
+ * Hero sizing. --hero-chrome is the height above and below the circuit diagram
+ * (header, headline, controls), so the diagram fits the first screen on laptops.
+ */
+.hero-title {
+  font-size: 52px;
+}
+
+:root {
+  --hero-chrome: 462px;
+}
+
+@media (min-width: 640px) {
+  .hero-title {
+    font-size: 72px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero-title {
+    font-size: 84px;
+  }
+}
+
+@media (min-width: 1280px) and (max-height: 820px) {
+  .hero-title {
+    font-size: 66px;
+  }
+  :root {
+    --hero-chrome: 400px;
+  }
+}
