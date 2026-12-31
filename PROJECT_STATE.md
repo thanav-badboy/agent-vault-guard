@@ -11,9 +11,33 @@ Only verified facts belong here. Anything not yet done is marked as such.
 
 ## 1. Origin
 
-This repository is a copy of IntentGuard, an open-source project originally created by another developer and used under the MIT License. The original developer wrote the application code, deployed the Devnet program and ran the transactions in the README and `docs/devnet-proof.json`.
+Agent Vault Guard is based on IntentGuard, an open-source project originally created by another developer and used under the MIT License. This repository started as a copy of it and is maintained by Thanav PS.
 
-Changes made in this repository so far: repository links, maintainer and license notices, and the two status documents (`PROJECT_STATE.md` and `docs/SUBMISSION.md`).
+**Original IntentGuard work, by the original developer:**
+
+- The Solana program, its tests and its interface files (IDL)
+- The Devnet program deployment
+- The backend agent service and the original frontend
+- The transactions in the README and `docs/devnet-proof.json`, and the console screenshots
+
+**Later modifications in this repository, by Thanav PS:**
+
+| Commit | Change |
+| :--- | :--- |
+| `425bebf` | First commit: a copy of IntentGuard, with updated repository links, maintainer and license notices |
+| `cca6deb` | Renamed the app, packages and docs to Agent Vault Guard. Labeled the website's evidence section as the original IntentGuard deployment. Rewrote the two status documents, and extended `.gitignore` |
+| `ef5d9f8` | Corrected the proposal review and transaction status behavior in seven frontend files |
+
+**What `ef5d9f8` corrected:**
+
+- The hash indicator now says that the backend record matches the on-chain hash. It doesn't independently verify the request text.
+- Approval stays disabled in the app until the hash check finishes, and if the hashes don't match.
+- The original request loads reliably, and is shown only for its own vault and proposal.
+- Late responses from an earlier proposal are ignored.
+- If a transaction's outcome can't be confirmed, the app says so and advises checking activity before retrying.
+- Transaction notices name their proposal, and clear when a newer one begins.
+
+These are changes to the app's screens and wording. The Solana program, its tests, the IDL and the way transactions are built, signed and sent are unchanged from the original. They keep the `intentguard` name because it identifies the deployed program.
 
 ## 2. Environment (Windows 11)
 
@@ -42,10 +66,12 @@ Changes made in this repository so far: repository links, maintainer and license
 | Frontend to backend connection | `/api/agent/status` returns 200 with the agent address and balance |
 | Invalid vault address | Rejected off-chain with `INVALID_VAULT` |
 | Gemini | Configuration detected, and one parser request completed successfully. No proposal was sent |
+| Review and status corrections (`ef5d9f8`) | 38 of 38 temporary browser checks pass, using a simulated wallet, network and backend. The checks are not in this repository |
 | Landing page evidence section | Reads the original developer's transactions live from Devnet |
 
 ## 5. Not yet verified in this setup
 
+- [ ] Review and status corrections with a real Phantom wallet and proposal
 - [ ] Phantom connection and vault creation
 - [ ] Deposit, proposal, approval and payment
 - [ ] Over-limit request rejected on-chain

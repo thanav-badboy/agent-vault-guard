@@ -9,17 +9,26 @@ Replace each _TODO_ with real information. Do not present the original project's
 
 ---
 
-## 1. Origin and what I added
+## 1. Origin and what I changed
 
-**Origin:** this repository is a copy of IntentGuard, an open-source project originally created by another developer and used under the MIT License. The original code, Devnet deployment and proof transactions are their work.
+**Origin:** Agent Vault Guard is based on IntentGuard, an open-source project originally created by another developer and used under the MIT License. The original Solana program, backend, frontend, Devnet deployment and proof transactions are their work. I maintain this repository and made the changes below.
 
-**What I added:**
+**What I changed:**
 
-- _TODO: list your own features, fixes or deployment. So far this repository only changes links, notices and status documents._
+- **Name and branding:** renamed the app, packages and docs to Agent Vault Guard, and labeled the website's evidence section as the original IntentGuard deployment.
+- **Proposal review:** the app keeps approval disabled until the hash check finishes, and if the backend record doesn't match the on-chain hash. The original request loads reliably, and only for its own vault and proposal.
+- **Transaction status:** the app separates confirmed failures from uncertain outcomes, and shows each notice only with the proposal it belongs to.
+- **Documentation:** rewrote this guide and `PROJECT_STATE.md` for the current setup.
+
+**What I did not change:** the Solana program, its tests, its interface files (IDL) and its Devnet deployment.
+
+- _TODO: list any new features or your own deployment here, if you add them._
 
 **Before submitting:** check that the event allows existing open-source code, and name the original project to the organizers.
 
 ## 2. Project description
+
+This describes the whole project. The core design and implementation come from the original IntentGuard.
 
 **Tagline:** Human control for autonomous money.
 
@@ -77,6 +86,7 @@ Record this only after the flow works live. Show only real Devnet activity.
 - [x] Agent wallet funded on Devnet
 - [x] Gemini configured, with one successful parser request
 - [ ] Full owner flow run in Phantom, with transactions added to section 3
-- [ ] My own additions built and listed in section 1
+- [x] My modifications so far listed in section 1
+- [ ] Any new features of my own built and listed in section 1
 - [ ] Event rules on existing code checked
 - [ ] Demo video recorded and linked
