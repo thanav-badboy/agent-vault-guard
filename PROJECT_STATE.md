@@ -11,9 +11,9 @@ Only verified facts belong here. Anything not yet done is marked as such.
 
 ## 1. Origin
 
-Agent Vault Guard is based on IntentGuard, an open-source project originally created by another developer and used under the MIT License. This repository started as a copy of it and is maintained by Thanav PS.
+Agent Vault Guard is based on [IntentGuard](https://github.com/yashas0907/intentguard), an open-source project originally created by another developer and used under the MIT License. This repository started as a copy of it and is maintained by Thanav PS.
 
-**Original IntentGuard work, by the original developer:**
+**Original work, by the original developer:**
 
 - The Solana program, its tests and its interface files (IDL)
 - The Devnet program deployment
@@ -24,8 +24,8 @@ Agent Vault Guard is based on IntentGuard, an open-source project originally cre
 
 | Commit | Change |
 | :--- | :--- |
-| `425bebf` | First commit: a copy of IntentGuard, with updated repository links, maintainer and license notices |
-| `cca6deb` | Renamed the app, packages and docs to Agent Vault Guard. Labeled the website's evidence section as the original IntentGuard deployment. Rewrote the two status documents, and extended `.gitignore` |
+| `425bebf` | First commit: a copy of the original project, with updated repository links, maintainer and license notices |
+| `cca6deb` | Renamed the app, packages and docs to Agent Vault Guard. Labeled the website's evidence section as the original project's deployment. Rewrote the two status documents, and extended `.gitignore` |
 | `ef5d9f8` | Corrected the proposal review and transaction status behavior in seven frontend files |
 
 **What `ef5d9f8` corrected:**

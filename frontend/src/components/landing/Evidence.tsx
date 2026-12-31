@@ -13,7 +13,7 @@ import { explorerTx, programErrorByCode } from "../../lib/chain";
 const PROOF = [
   {
     title: "The program is deployed",
-    detail: "Original IntentGuard deployment on Solana Devnet",
+    detail: "The original developer's deployment",
     expect: "success",
     sig: "5cmrscNwBJt1bYuEUmLj1QVEds15nZyX6pcHx4FRPvg14xz4BSsuvkvrkzRGVHTsydERuf3feMkPcCiBmbUaJZLU",
   },
@@ -117,8 +117,8 @@ export function Evidence() {
           Don't take the drawings' word for it.
         </h2>
         <p className="mt-5 text-[17px] leading-relaxed text-muted">
-          The original IntentGuard program is live on Solana Devnet. Below are its original console and the original
-          project's test transactions, each one's outcome read from the chain when you scrolled here.
+          This app builds on another developer's open-source project. Their program is live on Solana Devnet. Below are
+          their console and test transactions, with each outcome read from the chain when you scrolled here.
         </p>
       </div>
 
@@ -132,11 +132,11 @@ export function Evidence() {
               loading="lazy"
               decoding="async"
               className="block h-auto w-full"
-              alt="The original IntentGuard console on Solana Devnet: a vault with 0.49 SOL spendable, a 0.5 SOL limit, one approved recipient, one authorized agent and five real transactions, including one refused on-chain."
+              alt="The original developer's console on Solana Devnet: a vault with 0.49 SOL spendable, a 0.5 SOL limit, one approved recipient, one authorized agent and five real transactions, including one refused on-chain."
             />
           </div>
           <figcaption className="mt-3 text-sm text-faint">
-            The original IntentGuard console, captured read-only from a Devnet vault.
+            The original developer's console, captured read-only from a Devnet vault.
           </figcaption>
           <div className="mt-6 flex flex-wrap items-center gap-4">
             <div className="cta-wallet">
@@ -148,7 +148,7 @@ export function Evidence() {
 
         <div className="rounded-xl border border-line bg-panel">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4">
-            <h3 className="text-[15px] font-semibold">Original IntentGuard proof on Devnet</h3>
+            <h3 className="text-[15px] font-semibold">The original developer's proof on Devnet</h3>
             <span className="flex items-center gap-2 text-xs text-muted" role="status">
               <span className={`h-1.5 w-1.5 rounded-full ${unreachable ? "bg-warn" : "live-dot bg-sys"}`} aria-hidden />
               {unreachable

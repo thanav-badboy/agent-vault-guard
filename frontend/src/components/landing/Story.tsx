@@ -47,7 +47,7 @@ const SCENES: Scene[] = [
       ["Instruction", "approve_and_execute_payment"],
     ],
     Art: SceneSignature,
-    caption: "Illustration. The bytes are the real owner approval on Devnet.",
+    caption: "Illustration. The bytes are from the original developer's real approval on Devnet.",
   },
   {
     n: "04",
@@ -71,7 +71,7 @@ const SCENES: Scene[] = [
       ["Refused with", "AmountExceedsPolicyLimit"],
     ],
     Art: SceneOutcome,
-    caption: "Both signatures are real Devnet transactions, listed under Evidence.",
+    caption: "Both signatures are the original developer's real Devnet transactions, listed under Evidence.",
   },
 ];
 

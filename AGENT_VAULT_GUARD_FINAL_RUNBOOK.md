@@ -2,7 +2,7 @@
 
 **Project:** Agent Vault Guard  
 **Tagline:** Human control for autonomous money.  
-**Hackathon:** MLH Solana Hackathon (November 6–8, 2026)  
+**Original project's hackathon:** MLH Solana Hackathon (November 6–8, 2026)  
 **Document Purpose:** The single master operational guide for executing the hackathon build, testing, deployment, demo, and submission.
 
 ---

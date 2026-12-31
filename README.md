@@ -9,13 +9,17 @@ AI proposes. The owner decides. Solana enforces.
 
 AI agents can now prepare payments, but giving an agent a wallet key means one prompt injection can drain it. Agent Vault Guard lets an agent **propose** payments from a program-controlled vault, while a Solana program enforces the owner's spending policy and **only the owner's Phantom signature** can release funds.
 
-![Agent Vault Guard dashboard showing an owner's Devnet vault, its on-chain policy and live activity](docs/screenshots/phantom-owner-vault.png)
+> **Origin:** This is an adapted copy of another developer's open-source project, used under the MIT License. The Solana program, its Devnet deployment, the backend, the original frontend, and all screenshots and transactions on this page are that developer's work. The changes in this version are its branding, documentation and frontend corrections, made with AI assistance. See [PROJECT_STATE.md](PROJECT_STATE.md#1-origin) for details and a link to the original.
 
-*An owner's vault on Devnet after the real Phantom flow: created and funded through Phantom, one AI-proposed payment approved, and a prompt-injected 5 SOL request blocked by the program. Every row is a real transaction. (Captured watch-only from the live dashboard; the capture cannot sign.)*
+![The original project's dashboard showing an owner's Devnet vault, its on-chain policy and live activity](docs/screenshots/phantom-owner-vault.png)
+
+*The original developer's vault on Devnet after their Phantom flow: created and funded through Phantom, one AI-proposed payment approved, and a prompt-injected 5 SOL request blocked by the program. Every row is a real transaction. (Captured watch-only from the live dashboard; the capture cannot sign.)*
 
 ---
 
 ## Verified on Solana Devnet
+
+The original developer deployed this program and ran every transaction below. They have not been repeated with this version, and its Phantom flow has only been tested with a simulated wallet.
 
 | Item | Value |
 | :--- | :--- |
@@ -25,7 +29,7 @@ AI agents can now prepare payments, but giving an agent a wallet key means one p
 
 ### On-chain security proof
 
-![The Devnet proof vault, showing every blocked attack in the activity feed](docs/screenshots/devnet-proof-vault.png)
+![The original project's Devnet proof vault, showing every blocked attack in the activity feed](docs/screenshots/devnet-proof-vault.png)
 
 Run by [`backend/scripts/devnet-proof.ts`](backend/scripts/devnet-proof.ts) and [`devnet-proof-continue.ts`](backend/scripts/devnet-proof-continue.ts). The full record, with balances, is in [`docs/devnet-proof.json`](docs/devnet-proof.json). The vault policy was a 0.05 SOL limit with one approved recipient.
 
@@ -194,9 +198,8 @@ Multiple agents with separate limits, recipient allowlists, SPL tokens such as U
 
 ## License
 
-MIT. Built for hack-mas Hackathon, December 2026.
-
+MIT. See [LICENSE](LICENSE), which keeps the original copyright notice. This version was adapted for hack-mas Hackathon, December 2026.
 
 Maintained by Thanav PS ([@thanav-badboy](https://github.com/thanav-badboy)).
 
-This repository is a copy of IntentGuard, an open-source project originally created by another developer and used under the MIT License. The original code, Devnet deployment and proof transactions are their work.
+This repository started as a copy of an [open-source project](https://github.com/yashas0907/intentguard) created by another developer. The original code, Devnet deployment and proof transactions are their work.

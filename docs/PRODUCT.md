@@ -2,7 +2,7 @@
 
 **Project Name:** Agent Vault Guard  
 **Tagline:** Human control for autonomous money.  
-**Hackathon:** MLH Solana Hackathon (November 6–8, 2026)  
+**Original project's hackathon:** MLH Solana Hackathon (November 6–8, 2026)  
 **Target Platform:** Solana Devnet, Phantom Wallet, Modern Web  
 
 ---

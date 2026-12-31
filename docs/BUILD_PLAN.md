@@ -8,7 +8,7 @@
 
 ## Overview
 
-To guarantee delivery of a reliable, fully working vertical slice during the **MLH Solana Hackathon (November 6–8, 2026)**, implementation follows a strict 7-milestone sequence. Each milestone has crisp deliverables and non-negotiable exit criteria before moving to the next.
+To guarantee delivery of a reliable, fully working vertical slice during the original project's hackathon, the **MLH Solana Hackathon (November 6–8, 2026)**, implementation follows a strict 7-milestone sequence. Each milestone has crisp deliverables and non-negotiable exit criteria before moving to the next.
 
 ```mermaid
 graph LR
